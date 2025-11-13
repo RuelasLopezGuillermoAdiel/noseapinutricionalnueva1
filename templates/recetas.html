@@ -1,0 +1,28 @@
+{% extends "comida.html" %}
+
+{% block contenido %}
+    <br><br>
+    <center>
+        <div class="card" style="width: 400px; height: 100px; background-color: rgb(195, 248, 195);">
+            <div class="card-body">
+                <h1 class="card-title" style="color: rgb(2, 61, 2);">NutriApi</h1>
+                <p class="card-text" style="color: green; font-size: 20px;">Aplicación sobre comida</p>
+            </div>
+        </div>
+        <br><br>
+
+        
+        <div class="card" style="width: 18rem;">
+            <img src="{{ receta['image'] }}" class="card-img-top" alt="Imagen de la receta">
+            <div class="card-body">
+                <h5 class="card-title">{{ receta['title'] }}</h5>
+                <p class="card-text">Descripción: {{ receta['summary'] | safe }}</p>
+                <p class="card-text"><strong>Tiempo de preparación:</strong> {{ receta['readyInMinutes'] }} minutos</p>
+                <p class="card-text"><strong>Porciones:</strong> {{ receta['servings'] }} porciones</p>
+                <a href="{{ receta['sourceUrl'] }}" target="_blank" class="btn btn-primary">Ver receta completa</a>
+            </div>
+        </div>
+    </center>
+{% endblock %}
+
+
